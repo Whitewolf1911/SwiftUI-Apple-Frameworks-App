@@ -13,32 +13,34 @@ struct FrameworkGridView: View {
 
     var body: some View {
         NavigationView {
-            ScrollView {
-                LazyVGrid(
-                    columns: viewModel.columns,
-                    content: {
-                        ForEach(
-                            MockData.frameworks,
-                            content: { framework in
-                                FrameworkItemView(framework: framework)
-                                    .onTapGesture {
-                                        viewModel.selectedFramework = framework
-                                    }
-                            }
-                        )
+            List {
+                ForEach(
+                    MockData.frameworks,
+                    content: { framework in
+                        NavigationLink(
+                            destination: FrameworkDetailView(
+                                framework: framework,
+                                isShowingDetailView: $viewModel
+                                    .isShowingDetailView
+                            )
+                        ) {
+                            FrameworkItemView(framework: framework)
+                        }
                     }
                 )
-            }.sheet(
-                isPresented: $viewModel.isShowingDetailView,
-                content: {
-                    if viewModel.selectedFramework != nil {
-                        FrameworkDetailView(
-                            framework: viewModel.selectedFramework!,
-                            isShowingDetailView: $viewModel.isShowingDetailView
-                        )
+            }.navigationTitle("Frameworks")
+                .sheet(
+                    isPresented: $viewModel.isShowingDetailView,
+                    content: {
+                        if viewModel.selectedFramework != nil {
+                            FrameworkDetailView(
+                                framework: viewModel.selectedFramework!,
+                                isShowingDetailView: $viewModel
+                                    .isShowingDetailView
+                            )
+                        }
                     }
-                }
-            )
+                )
         }
     }
 }

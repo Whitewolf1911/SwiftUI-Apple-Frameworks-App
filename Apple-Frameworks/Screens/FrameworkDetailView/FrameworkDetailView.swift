@@ -14,10 +14,6 @@ struct FrameworkDetailView: View {
 
     var body: some View {
         VStack {
-            XDismissButton(onTap: {
-                isShowingDetailView = false
-            })
-
             Spacer()
 
             FrameworkItemView(framework: framework)
